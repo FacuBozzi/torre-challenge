@@ -1,0 +1,67 @@
+Great! Now lets get to the actual coding.
+
+We'll be building a tinder-like web app (desktop, not mobile) in the next.js (front-end folder) project. We will also use our Node.js backend (back-end folder) to make our API that calls the torre.co API and returns the required information to our front-end. We'll call this Tinder-like platform 'TorreLite'
+
+API Url for the POST request: POST https://search.torre.co/opportunities/_search?&params
+Query params:
+- &currency=USD
+— &periodicity=hourly
+— &lang=en
+— &size=10
+— &contextFeature=job_feed
+
+request body:
+{
+  "and": [
+    {
+      "keywords": {
+        "term": "Designer",
+        "locale": "en"
+      }
+    },
+    {
+      "language": {
+        "term": "English",
+        "fluency": "fully-fluent"
+      }
+    },
+    {
+      "skill/role": {
+        "text": "Design systems",
+        "proficiency": "expert"
+      }
+    },
+    {
+      "skill/role": {
+        "text": "Product design",
+        "proficiency": "expert"
+      }
+    },
+    {
+      "status": {
+        "code": "open"
+      }
+    }
+  ]
+}
+
+This torre.co API endpoint gets the job postings that match the requirements sent in the request body. Before calling it, our front-end should ask the user to fill some inputs for his desired preferences which will then be used to make the API call with the request body.
+
+
+Expose our API and make the actual TorreLite experience of searching through the job postings be tinder-like (swipe left/right, cool and modern animations, beautiful UI)
+
+After you build this, we'll iterate and keep improving
+
+/////
+
+Let's make some modifications
+
+1) Styling and UI is very important. But right now this feels like a mobile app on a desktop. Let's make this web-app more desktop-first. Let's add a navbar
+2) The UX should be divided in 2 steps (which should be reflected in the UI)
+- The first step is to let the user input his preferences. In this step, we should not display the Deck (the swiping cards component).
+- The second step is to not show the user preferences ("Dial in your preferences") component while the user swipes (after selecting his preferences, the preferences component disappears, the swiping component appears and the user starts swiping)
+3) Let's implement the actual drag-and-drop swiping
+
+////
+
+when a user swipes right ('likes' the job posting), it should automatically open the full job description in a new broser tab
