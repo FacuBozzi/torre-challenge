@@ -250,6 +250,9 @@ export default function Home() {
 
     setCardExitDirection(direction);
     if (direction === "right") {
+      if (currentOpportunity.externalApplicationUrl) {
+        window.open(currentOpportunity.externalApplicationUrl, "_blank", "noopener,noreferrer");
+      }
       setLiked((prev) => [...prev, currentOpportunity]);
     } else {
       setPassed((prev) => [...prev, currentOpportunity]);
